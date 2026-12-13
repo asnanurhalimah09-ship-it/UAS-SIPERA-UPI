@@ -11,7 +11,7 @@
     <meta name="description" content="Admin Sistem Peminjaman Ruangan Kampus UPI">
     <meta name="author" content="Admin SIPERA">
 
-    <!-- SB Admin (Start Bootstrap): CSS sudah termasuk Bootstrap 5 -->
+    <!-- SB Admin (Start Bootstrap) -->
     <link href="{{ asset('assetsAdmin/css/styles.css') }}" rel="stylesheet">
     <!-- Font Awesome (ikon bawaan SB Admin), disalin lokal supaya bisa offline -->
     <script src="{{ asset('assetsAdmin/libs/fontawesome/js/all.min.js') }}"></script>
@@ -31,33 +31,17 @@
             <i class="fas fa-bars"></i>
         </button>
 
-        <!-- Profile Dropdown -->
-        <ul class="navbar-nav ms-auto me-3 me-lg-4">
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" id="profile-dropdown" href="#" role="button"
-                    data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-user fa-fw"></i>
-                    <span class="d-none d-md-inline">{{ Auth::user()->name }}</span>
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profile-dropdown">
-                    <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
-                    <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="fas fa-user fa-fw"></i>
-                            Profil Saya</a></li>
-                    <li><a class="dropdown-item" href="{{ route('user.beranda') }}"><i class="fas fa-house fa-fw"></i>
-                            Lihat Website</a></li>
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
-                    <li>
-                        <form action="{{ route('logout') }}" method="POST">
-                            @csrf
-                            <a class="dropdown-item text-danger" href="{{ route('logout') }}"
-                                onclick="event.preventDefault(); this.closest('form').submit();">
-                                <i class="fas fa-right-from-bracket fa-fw"></i> Logout
-                            </a>
-                        </form>
-                    </li>
-                </ul>
+        <!-- Nama admin dan tombol Logout -->
+        <ul class="navbar-nav ms-auto me-3 me-lg-4 align-items-center gap-2">
+            <li class="nav-item">
+                <span class="navbar-text">{{ Auth::user()->name }}</span>
+            </li>
+            <li class="nav-item">
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <a href="{{ route('logout') }}" class="btn btn-outline-light btn-sm"
+                        onclick="event.preventDefault(); this.closest('form').submit();">Logout</a>
+                </form>
             </li>
         </ul>
     </nav>
