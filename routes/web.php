@@ -3,7 +3,6 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\PeminjamanController;
-use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\RuangController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Peminjam\KeranjangController;
@@ -44,8 +43,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::resource('ruang', RuangController::class);
     Route::resource('kategori', KategoriController::class)->except('show');
     Route::resource('peminjaman', PeminjamanController::class);
-    Route::get('/pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
-});
 
 // ===== ROUTE LOGIN, REGISTER, LOGOUT, LUPA PASSWORD (dari Breeze) ===== //
 require __DIR__ . '/auth.php';

@@ -40,14 +40,6 @@
                     Data Peminjaman
                 </a>
 
-                <!-- data pengguna -->
-                <a href="{{ route('admin.pengguna.index') }}"
-                    class="nav-link {{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}" id="menu-pengguna"
-                    title="Data Pengguna">
-                    <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
-                    Data Pengguna
-                </a>
-                
                 <!-- profil saya -->
                 <a href="{{ route('profile.edit') }}"
                     class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" id="menu-profil"
