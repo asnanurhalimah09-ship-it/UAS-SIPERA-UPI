@@ -43,6 +43,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::resource('ruang', RuangController::class);
     Route::resource('kategori', KategoriController::class)->except('show');
     Route::resource('peminjaman', PeminjamanController::class);
-
+});
 // ===== ROUTE LOGIN, REGISTER, LOGOUT, LUPA PASSWORD (dari Breeze) ===== //
 require __DIR__ . '/auth.php';
